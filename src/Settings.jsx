@@ -417,7 +417,11 @@ export default function Settings({ onBack }) {
               onChange={(e) => updateField('targetLanguage', e.target.value)}
               placeholder="Chinese (Traditional)"
             />
-            <small>{t('settings.basic.targetHint')}</small>
+            <small>
+              {t('settings.basic.targetHint', {
+                targetLanguage: settings.targetLanguage || 'the target language',
+              })}
+            </small>
           </label>
 
           <label className="field">

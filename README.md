@@ -1,13 +1,142 @@
-# Luma
+<p align="center">
+  <img src="assets/logo.png" width="88" alt="Luma logo">
+</p>
 
-A desktop translation app built with **Electron + React**. It runs in the background and lets you translate text from your screen using **Google Gemini** — no separate OCR step required. Press a global hotkey, and a popup near your cursor shows results in one of two layouts: a **dictionary-style view** for single words, or a **source + translation card view** for sentences and paragraphs.
+<h1 align="center">Luma</h1>
+
+<p align="center">
+  Translate anything on your screen with a hotkey.<br>
+  A single word, a two-word phrase, or a whole paragraph — explained beside your cursor.
+</p>
+
+<p align="center">
+  <a href="https://github.com/YHOneBox/Luma-AI-translator/releases/latest"><strong>Download for Windows, macOS, and Linux</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#user-manual">User manual</a>
+  &nbsp;·&nbsp;
+  <a href="#setup">Run from source</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/home.png" width="380" alt="Luma home window with capture, selection, and lookup actions">
+</p>
+
+Luma is a desktop app (Electron + React) that stays in the tray and sends what you capture to **Google Gemini**. There is no separate OCR step. Results open in a popup next to the cursor: a dictionary card for one word, a context breakdown for two words, or source and translation cards for a sentence.
 
 **Author:** [Yi-Ho Chang](https://yhonebox.github.io/yh/)
 
 ---
 
+## User manual
+
+### First launch
+
+1. Download the latest portable build from [Releases](https://github.com/YHOneBox/Luma-AI-translator/releases/latest). On Windows, run `Luma-1.0.16-win-Portable.exe`.
+2. Choose the language for menus and buttons.
+3. Open **Settings** (the gear) and add a [Gemini API key](https://aistudio.google.com/apikey). The key stays on this computer.
+4. Set **Target language** to the language you want translations in. The default is Chinese (Traditional). **Replace language** is what Replace Selection writes back, and it defaults to English.
+
+Closing the window does not quit Luma. A note at the bottom of the screen says it is still running, and the hotkeys keep working. Use the tray menu **Quit** when you actually want to exit.
+
+### Home window
+
+The home window is a launcher. Every button is also a global hotkey, so you can leave Luma in the tray and trigger it from any other app.
+
+| | |
+|---|---|
+| Translate Screen | `Alt+S` |
+| Select Region | `Alt+C` |
+| Translate Selection | `Alt+T` |
+| Replace Selection | `Alt+R` |
+| Fix Grammar | `Alt+G` |
+| Dictionary | `Alt+D` |
+| Ask AI | `Alt+A` |
+
+`Esc` cancels a region selection and closes Dictionary or Ask AI.
+
+### Translate what is on the screen
+
+Press `Alt+S` to capture the whole screen, or `Alt+C` and drag a rectangle around the text you want. Press `Esc` while dragging to cancel. The popup appears beside the cursor and fills in as soon as Gemini answers.
+
+### Translate text you highlighted
+
+1. Highlight text in a browser, PDF, editor, or chat.
+2. Press `Alt+T`. Do not click Luma first — the hotkey has to reach the app that owns the selection.
+3. Read the popup, then press the speaker to hear it or the copy icon to take the text.
+
+Press `Alt+R` to replace that selection with a translation in your **Replace language**. Press `Alt+G` to fix grammar in the original language and paste the correction back. A thin status bar at the bottom of the screen shows the progress.
+
+### How a result looks
+
+One word opens a dictionary card: pronunciation, part of speech, an example, and why this meaning fits.
+
+<p align="center">
+  <img src="docs/images/popup-word.png" width="340" alt="Dictionary-style popup for the word serendipity">
+</p>
+
+Two words, such as "machine learning", stay together. The popup gives the translation in this context, why that meaning was chosen, and a short description of each word.
+
+<p align="center">
+  <img src="docs/images/popup-pair.png" width="340" alt="Two-word popup for machine learning">
+</p>
+
+A sentence or paragraph shows the original and the translation as two cards. Each card can be read aloud or copied. Long source text can be expanded with **Show all**.
+
+<p align="center">
+  <img src="docs/images/popup-phrase.png" width="340" alt="Sentence popup with source text and translation">
+</p>
+
+Drag the title bar to move a popup. Drag an edge to resize it. Only the **×** button closes it.
+
+### Dictionary and Ask AI
+
+`Alt+D` opens Dictionary when you would rather type than highlight. The same three layouts are used for the result.
+
+<p align="center">
+  <img src="docs/images/dictionary.png" width="340" alt="Dictionary lookup for a two-word phrase">
+</p>
+
+`Alt+A` opens Ask AI, a small chat for follow-up questions. Enter sends, Shift+Enter adds a line. The conversation stays until you press **Clear**.
+
+<p align="center">
+  <img src="docs/images/ask.png" width="340" alt="Ask AI chat answering a phrasing question">
+</p>
+
+### Settings
+
+Open the gear on the home window.
+
+<p align="center">
+  <img src="docs/images/settings.png" width="360" alt="Settings for language, API key, hotkeys, and models">
+</p>
+
+- **App language** changes menus and buttons. It does not change the translation language.
+- **Start Luma when the computer starts** puts it in the tray at sign-in.
+- **API Keys** are stored locally and masked. The selected key is the one Luma uses.
+- **Hotkeys** — click **Set key**, press the shortcut, and it saves. Each shortcut needs Ctrl, Alt, or Shift, and each action needs its own shortcut.
+- **Models** — **Scan Available Models** lists what your key can use. If the first model is slow, Luma starts the next one and shows whichever answers first.
+- **Reset All** asks you to confirm. API keys are kept.
+
+The ✶ button opens **What's New**: the changelog, and **Check for updates**. On a portable build the update replaces this copy and restarts. Settings stay in the `Luma-Data` folder next to the app.
+
+<p align="center">
+  <img src="docs/images/whats-new.png" width="360" alt="What's New page with the changelog">
+</p>
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| Could not copy selected text | Highlight the text again and press the hotkey without clicking Luma. Some apps running as administrator do not receive the simulated copy. |
+| Gemini rate limit | Wait a minute, or switch to another API key in Settings. |
+| Gemini did not answer in time | Check the network and try again. Details under the error list which model failed. |
+| Gemini rejected the API key | Open Settings → API Keys and replace the key. |
+
+---
+
 ## Table of Contents
 
+- [User manual](#user-manual)
 - [How It Works (Overview)](#how-it-works-overview)
 - [Translation Workflows](#translation-workflows)
   - [1. Full-Screen Translate](#1-full-screen-translate)
@@ -49,7 +178,7 @@ Popup opens near your cursor (loading state)
        ↓
 Gemini API returns structured JSON (translation, examples, context…)
        ↓
-App picks layout: single word OR sentence/paragraph
+App picks layout: single word, two-word phrase, or sentence/paragraph
        ↓
 Enrichment: IPA + audio (word) OR TTS for both texts (phrase)
        ↓
@@ -214,7 +343,7 @@ Use **What's New** on the home screen to see the changelog and **Check for updat
 
 ## Result Popup
 
-The popup is a frameless, dark-themed window that appears **near your cursor**. It automatically chooses one of two layouts based on how much text was captured or selected.
+The popup is a frameless, dark-themed window that appears **near your cursor**. It chooses a layout from the captured text: one word, exactly two words, or a longer phrase. See the [user manual](#how-a-result-looks) for screenshots.
 
 ### Layout selection
 
@@ -222,7 +351,8 @@ The main process calls `resolveLayoutMode()` in `electron/pronunciation.js`:
 
 | Condition | Layout | UI |
 |-----------|--------|-----|
-| Source text has **more than one word** | `phrase` | Two stacked cards (source + translation) |
+| Exactly **two** English words | `pair` | Contextual translation, why it fits, and each word |
+| Source text has **more than two words**, or is a sentence | `phrase` | Two stacked cards (source + translation) |
 | Source text is a **single word** | `word` | Dictionary-style detail view |
 
 **Source text** is resolved from (in order):
@@ -497,7 +627,7 @@ npm run dist:portable
 Output:
 
 ```
-release/Luma-1.0.15-win-Portable.exe
+release/Luma-1.0.16-win-Portable.exe
 ```
 
 Other build commands:
